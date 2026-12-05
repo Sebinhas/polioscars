@@ -7,6 +7,11 @@ import { GalaShell } from './components/GalaShell'
 import { Button } from './components/Button'
 import { api } from './lib/api'
 import type { Role } from './lib/types'
+import { VoterLayout } from './pages/voter/VoterLayout'
+import { Nominations } from './pages/voter/Nominations'
+import { VoteCategory } from './pages/voter/VoteCategory'
+import { VoteDone } from './pages/voter/VoteDone'
+import { AllDone } from './pages/voter/AllDone'
 
 function homeFor(role: Role) {
   return role === 'admin' ? '/admin' : '/'
@@ -58,7 +63,13 @@ export default function App() {
         <Routes>
           <Route path="/entrar" element={<PublicOnly><AuthPage /></PublicOnly>} />
           <Route path="/admin/*" element={<RequireRole role="admin"><Placeholder title="Panel" /></RequireRole>} />
-          <Route path="/*" element={<RequireRole role="voter"><Placeholder title="Votante" /></RequireRole>} />
+          <Route element={<RequireRole role="voter"><VoterLayout /></RequireRole>}>
+            <Route index element={<Nominations />} />
+            <Route path="votar/:categoryId" element={<VoteCategory />} />
+            <Route path="votado/:categoryId" element={<VoteDone />} />
+            <Route path="listo" element={<AllDone />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </AuthProvider>
