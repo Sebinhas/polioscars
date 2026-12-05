@@ -12,6 +12,8 @@ import { Nominations } from './pages/voter/Nominations'
 import { VoteCategory } from './pages/voter/VoteCategory'
 import { VoteDone } from './pages/voter/VoteDone'
 import { AllDone } from './pages/voter/AllDone'
+import { AdminLayout } from './pages/admin/AdminLayout'
+import { Results } from './pages/admin/Results'
 
 function homeFor(role: Role) {
   return role === 'admin' ? '/admin' : '/'
@@ -62,7 +64,10 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/entrar" element={<PublicOnly><AuthPage /></PublicOnly>} />
-          <Route path="/admin/*" element={<RequireRole role="admin"><Placeholder title="Panel" /></RequireRole>} />
+          <Route path="/admin" element={<RequireRole role="admin"><AdminLayout /></RequireRole>}>
+            <Route index element={<Results />} />
+            <Route path="*" element={<Placeholder title="Próximamente" />} />
+          </Route>
           <Route element={<RequireRole role="voter"><VoterLayout /></RequireRole>}>
             <Route index element={<Nominations />} />
             <Route path="votar/:categoryId" element={<VoteCategory />} />
