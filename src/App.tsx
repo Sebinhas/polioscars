@@ -16,6 +16,7 @@ import { AdminLayout } from './pages/admin/AdminLayout'
 import { Results } from './pages/admin/Results'
 import { Categories } from './pages/admin/Categories'
 import { Athletes } from './pages/admin/Athletes'
+import { Votes } from './pages/admin/Votes'
 
 function homeFor(role: Role) {
   return role === 'admin' ? '/admin' : '/'
@@ -49,17 +50,6 @@ function PublicOnly({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <GalaShell>
-      <div className="m-auto text-center">
-        <p className="font-display text-3xl font-black">{title}</p>
-        <Button className="mt-6" variant="ghost" onClick={() => api.signOut()}>Cerrar sesión</Button>
-      </div>
-    </GalaShell>
-  )
-}
-
 export default function App() {
   return (
     <AuthProvider>
@@ -70,7 +60,8 @@ export default function App() {
             <Route index element={<Results />} />
             <Route path="categorias" element={<Categories />} />
             <Route path="jugadores" element={<Athletes />} />
-            <Route path="*" element={<Placeholder title="Próximamente" />} />
+            <Route path="votos" element={<Votes />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
           <Route element={<RequireRole role="voter"><VoterLayout /></RequireRole>}>
             <Route index element={<Nominations />} />
