@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-verde-900: #03200f;
+  --color-verde-700: #063d22;
+  --color-verde-500: #0f7a43;
+  --color-dorado: #e8c46a;
+  --color-dorado-claro: #f7dc8a;
+  --color-dorado-oscuro: #b8862b;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-verde-900); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: #fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea { font-size: 16px; }
+  ::selection { background: var(--color-dorado); color: var(--color-verde-900); }
+}
+
+.gala-bg {
+  background:
+    radial-gradient(120% 60% at 50% 0%, #0f7a43 0%, #063d22 55%, #03200f 100%) fixed;
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-dorado);
+  font-weight: 600;
+}
+
+.gala-card {
+  border: 1px solid rgb(232 196 106 / 0.45);
+  background: rgb(0 0 0 / 0.25);
+  border-radius: 1rem;
+}
+
+.gala-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  outline: none;
+}
+.gala-input::placeholder { color: rgb(255 255 255 / 0.5); }
+.gala-input:focus { border-color: var(--color-dorado); box-shadow: 0 0 0 3px rgb(232 196 106 / 0.25); }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise-in { animation: rise-in 0.45s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+}
