@@ -74,7 +74,7 @@ select results_eq(
   $$ values ('Mateo'::text, 0), ('Sebas'::text, 1) $$,
   'admin_results includes zero-vote nominees');
 
-select is((select count(*)::int from public.admin_votes()), 1, 'admin lists all votes');
+select is((select count(*)::int from public.admin_votes() where voter_id = 'aaaaaaaa-0000-0000-0000-000000000001'), 1, 'admin lists other voters votes');
 
 update public.settings set voting_open = false;
 

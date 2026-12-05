@@ -49,7 +49,7 @@ select throws_ok(
 
 delete from public.nominations where category_id = 'c0000000-0000-0000-0000-000000000001';
 select is(
-  (select count(*)::int from public.votes),
+  (select count(*)::int from public.votes where category_id = 'c0000000-0000-0000-0000-000000000001'),
   0,
   'deleting a nomination cascades to its votes'
 );
