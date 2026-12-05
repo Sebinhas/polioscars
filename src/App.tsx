@@ -1,13 +1,66 @@
+import type { ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AuthProvider, useAuth } from './auth/AuthProvider'
+import { AuthPage } from './pages/AuthPage'
+import { Loading } from './components/Loading'
 import { GalaShell } from './components/GalaShell'
-import { Statuette } from './components/Statuette'
+import { Button } from './components/Button'
+import { api } from './lib/api'
+import type { Role } from './lib/types'
 
-export default function App() {
+function homeFor(role: Role) {
+  return role === 'admin' ? '/admin' : '/'
+}
+
+function ProfileMissing() {
+  return (
+    <GalaShell>
+      <div className="m-auto max-w-xs text-center">
+        <p className="font-display text-2xl font-black">Algo no cuadra</p>
+        <p className="mt-2 text-sm text-white/70">No encontramos tu perfil. Cierra sesión e intenta de nuevo.</p>
+        <Button className="mt-6" onClick={() => api.signOut()}>Cerrar sesión</Button>
+      </div>
+    </GalaShell>
+  )
+}
+
+function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
+  const { session, profile, loading } = useAuth()
+  if (loading) return <Loading />
+  if (!session) return <Navigate to="/entrar" replace />
+  if (!profile) return <ProfileMissing />
+  if (profile.role !== role) return <Navigate to={homeFor(profile.role)} replace />
+  return <>{children}</>
+}
+
+function PublicOnly({ children }: { children: ReactNode }) {
+  const { session, profile, loading } = useAuth()
+  if (loading) return <Loading />
+  if (session && profile) return <Navigate to={homeFor(profile.role)} replace />
+  return <>{children}</>
+}
+
+function Placeholder({ title }: { title: string }) {
   return (
     <GalaShell>
       <div className="m-auto text-center">
-        <Statuette size={56} className="mx-auto" />
-        <h1 className="mt-4 font-display text-4xl font-black">Los Poli <i className="text-dorado">Oscars</i></h1>
+        <p className="font-display text-3xl font-black">{title}</p>
+        <Button className="mt-6" variant="ghost" onClick={() => api.signOut()}>Cerrar sesión</Button>
       </div>
     </GalaShell>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/entrar" element={<PublicOnly><AuthPage /></PublicOnly>} />
+          <Route path="/admin/*" element={<RequireRole role="admin"><Placeholder title="Panel" /></RequireRole>} />
+          <Route path="/*" element={<RequireRole role="voter"><Placeholder title="Votante" /></RequireRole>} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
