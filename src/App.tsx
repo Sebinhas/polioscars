@@ -14,6 +14,8 @@ import { VoteDone } from './pages/voter/VoteDone'
 import { AllDone } from './pages/voter/AllDone'
 import { AdminLayout } from './pages/admin/AdminLayout'
 import { Results } from './pages/admin/Results'
+import { Categories } from './pages/admin/Categories'
+import { Athletes } from './pages/admin/Athletes'
 
 function homeFor(role: Role) {
   return role === 'admin' ? '/admin' : '/'
@@ -66,6 +68,8 @@ export default function App() {
           <Route path="/entrar" element={<PublicOnly><AuthPage /></PublicOnly>} />
           <Route path="/admin" element={<RequireRole role="admin"><AdminLayout /></RequireRole>}>
             <Route index element={<Results />} />
+            <Route path="categorias" element={<Categories />} />
+            <Route path="jugadores" element={<Athletes />} />
             <Route path="*" element={<Placeholder title="Próximamente" />} />
           </Route>
           <Route element={<RequireRole role="voter"><VoterLayout /></RequireRole>}>
