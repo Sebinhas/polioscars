@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(21);
 
 -- ===== fixtures (as postgres) =====
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -36,6 +36,11 @@ select throws_ok(
   '42501', null, 'voter cannot vote as someone else');
 
 select is((select count(*)::int from public.votes), 1, 'voter sees own votes');
+
+select throws_ok(
+  $$ insert into public.votes (voter_id, category_id, athlete_id, created_at) values
+     ('aaaaaaaa-0000-0000-0000-000000000001', 'c0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000002', '2020-01-01') $$,
+  '42501', null, 'voter cannot backdate a vote');
 
 select throws_ok($$ update public.votes set athlete_id = 'a0000000-0000-0000-0000-000000000002' $$, '42501', null, 'voter cannot change a vote');
 

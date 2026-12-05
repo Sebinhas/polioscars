@@ -34,10 +34,12 @@ export function AuthPage() {
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
+    setNotice(null)
     if (mode === 'register') {
       const v = validateRegister({ name, email, password, confirm })
       if (v) return setError(v)
@@ -46,8 +48,13 @@ export function AuthPage() {
     }
     setSending(true)
     try {
-      if (mode === 'register') await api.signUp(name, email, password)
-      else await api.signIn(email, password)
+      if (mode === 'register') {
+        const { needsConfirmation } = await api.signUp(name, email, password)
+        if (needsConfirmation) {
+          setNotice('Revisa tu correo para confirmar tu cuenta y luego inicia sesión.')
+          setMode('login')
+        }
+      } else await api.signIn(email, password)
     } catch (err) {
       setError(authErrorMessage(err as { message?: string; code?: string }))
     } finally {
@@ -92,6 +99,11 @@ export function AuthPage() {
           <Field id="confirm" label="Confirmar contraseña" type="password" value={confirm} onChange={setConfirm} autoComplete="new-password" />
         )}
 
+        {notice && (
+          <p role="status" className="rounded-xl border border-dorado/40 bg-dorado/15 px-3 py-2.5 text-sm text-dorado-claro">
+            {notice}
+          </p>
+        )}
         {error && (
           <p role="alert" className="rounded-xl border border-red-300/40 bg-red-500/15 px-3 py-2.5 text-sm text-red-100">
             {error}

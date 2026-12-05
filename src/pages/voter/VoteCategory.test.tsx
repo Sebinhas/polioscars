@@ -77,9 +77,33 @@ test('a duplicate vote (23505) goes to the done screen instead of an error', asy
 })
 
 test('closed voting (42501) shows the closed message', async () => {
+  vi.mocked(api.getVotingOpen).mockReset().mockResolvedValueOnce(true).mockResolvedValue(false)
   vi.mocked(api.castVote).mockRejectedValue({ code: '42501' })
   renderAt()
   await userEvent.click(await screen.findByRole('radio', { name: 'Sebas' }))
   await userEvent.click(screen.getByRole('button', { name: 'Confirmar mi voto' }))
   expect(await screen.findByText('Las votaciones cerraron, nos vemos en la gala 🏆')).toBeInTheDocument()
+})
+
+test('a 42501 while voting is still open shows a retry error, not the closed screen', async () => {
+  vi.mocked(api.castVote).mockRejectedValue({ code: '42501' })
+  renderAt()
+  await userEvent.click(await screen.findByRole('radio', { name: 'Sebas' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Confirmar mi voto' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos registrar tu voto')
+  expect(screen.queryByText('Las votaciones cerraron, nos vemos en la gala 🏆')).not.toBeInTheDocument()
+})
+
+test('a removed nominee (23503) reloads the ballot and explains it changed', async () => {
+  vi.mocked(api.castVote).mockRejectedValue({ code: '23503' })
+  renderAt()
+  await userEvent.click(await screen.findByRole('radio', { name: 'Sebas' }))
+  vi.mocked(api.getBallotData).mockResolvedValue({
+    ...structuredClone(data),
+    nominations: [{ category_id: 'm1', athlete_id: 'a2' }],
+  } as never)
+  await userEvent.click(screen.getByRole('button', { name: 'Confirmar mi voto' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('La Academia cambió los nominados')
+  expect(api.getBallotData).toHaveBeenCalledTimes(2)
+  expect(screen.queryByRole('radio', { name: 'Sebas' })).not.toBeInTheDocument()
 })

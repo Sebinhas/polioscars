@@ -26,9 +26,11 @@ export interface AdminVote {
 
 export const api = {
   // ---- auth ----
-  async signUp(name: string, email: string, password: string) {
-    const { error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() } } })
+  /** needsConfirmation = true cuando Supabase exige confirmar el correo (no devuelve sesión). */
+  async signUp(name: string, email: string, password: string): Promise<{ needsConfirmation: boolean }> {
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() } } })
     if (error) throw error
+    return { needsConfirmation: !data.session }
   },
   async signIn(email: string, password: string) {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })

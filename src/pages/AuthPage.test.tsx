@@ -5,7 +5,7 @@ import { AuthPage } from './AuthPage'
 import { api } from '../lib/api'
 
 vi.mock('../lib/api', () => ({
-  api: { signUp: vi.fn().mockResolvedValue(undefined), signIn: vi.fn().mockResolvedValue(undefined) },
+  api: { signUp: vi.fn().mockResolvedValue({ needsConfirmation: false }), signIn: vi.fn().mockResolvedValue(undefined) },
 }))
 
 const renderPage = () => render(<MemoryRouter><AuthPage /></MemoryRouter>)
@@ -45,4 +45,16 @@ test('toggle to login shows only email and password', async () => {
   await u.type(screen.getByLabelText('Contraseña'), '123456')
   await u.click(screen.getByRole('button', { name: 'Entrar' }))
   expect(api.signIn).toHaveBeenCalledWith('a@b.co', '123456')
+})
+
+test('register without a session (email confirmation on) tells the user what to do', async () => {
+  vi.mocked(api.signUp).mockResolvedValueOnce({ needsConfirmation: true })
+  const u = userEvent.setup()
+  renderPage()
+  await u.type(screen.getByLabelText('Tu nombre'), 'Andrés')
+  await u.type(screen.getByLabelText('Correo'), 'a@b.co')
+  await u.type(screen.getByLabelText('Contraseña'), '123456')
+  await u.type(screen.getByLabelText('Confirmar contraseña'), '123456')
+  await u.click(screen.getByRole('button', { name: 'Entrar a la gala' }))
+  expect(await screen.findByRole('status')).toHaveTextContent('Revisa tu correo para confirmar tu cuenta')
 })

@@ -43,7 +43,13 @@ export function VoteCategory() {
         await refresh()
         navigate(`/votado/${category.id}`, { replace: true })
       } else if (e.kind === 'closed') {
-        markClosed()
+        const open = await api.getVotingOpen().catch(() => true)
+        if (open) setError(voteErrorMessage({}).message)
+        else markClosed()
+      } else if (e.kind === 'changed') {
+        setSelected(null)
+        await refresh()
+        setError(e.message)
       } else {
         setError(e.message)
       }
