@@ -57,7 +57,7 @@ export const api = {
   async getBallotData(): Promise<{ categories: Category[]; nominations: Nomination[]; athletes: Athlete[]; myVotes: MyVote[] }> {
     const id = await myId()
     const [c, n, a, v] = await Promise.all([
-      supabase.from('categories').select('id,name,team,sort_order'),
+      supabase.from('categories').select('id,name,team,sort_order,description'),
       supabase.from('nominations').select('category_id,athlete_id'),
       supabase.from('athletes').select('id,name'),
       supabase.from('votes').select('category_id,athlete_id').eq('voter_id', id),
@@ -79,10 +79,10 @@ export const api = {
     return check(await supabase.rpc('admin_results')) as ResultRow[]
   },
   async listCategories(): Promise<Category[]> {
-    return check(await supabase.from('categories').select('id,name,team,sort_order').order('sort_order').order('name')) as Category[]
+    return check(await supabase.from('categories').select('id,name,team,sort_order,description').order('sort_order').order('created_at')) as Category[]
   },
-  async saveCategory(c: { id?: string; name: string; team: Team; sort_order: number }) {
-    const row = { name: c.name.trim(), team: c.team, sort_order: c.sort_order }
+  async saveCategory(c: { id?: string; name: string; team: Team; sort_order: number; description: string }) {
+    const row = { name: c.name.trim(), team: c.team, sort_order: c.sort_order, description: c.description.trim() }
     if (c.id) check(await supabase.from('categories').update(row).eq('id', c.id))
     else check(await supabase.from('categories').insert(row))
   },

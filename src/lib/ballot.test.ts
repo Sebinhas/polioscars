@@ -7,11 +7,11 @@ const athletes: Athlete[] = [
   { id: 'a3', name: 'Laura' },
 ]
 const categories: Category[] = [
-  { id: 'm2', name: 'El más impuntual', team: 'masculino', sort_order: 2 },
-  { id: 'm1', name: 'El que más alega', team: 'masculino', sort_order: 1 },
-  { id: 'm3', name: 'Mejor celebración', team: 'masculino', sort_order: 3 },
-  { id: 'f1', name: 'Mejor arquera', team: 'femenino', sort_order: 1 },
-  { id: 'empty', name: 'Sin nominados', team: 'femenino', sort_order: 0 },
+  { id: 'm2', name: 'El más impuntual', team: 'masculino', sort_order: 2, description: '' },
+  { id: 'm1', name: 'El que más alega', team: 'masculino', sort_order: 1, description: '' },
+  { id: 'm3', name: 'Mejor celebración', team: 'masculino', sort_order: 3, description: '' },
+  { id: 'f1', name: 'Mejor arquera', team: 'femenino', sort_order: 1, description: '' },
+  { id: 'empty', name: 'Sin nominados', team: 'femenino', sort_order: 0, description: '' },
 ]
 const nominations: Nomination[] = [
   { category_id: 'm1', athlete_id: 'a1' },

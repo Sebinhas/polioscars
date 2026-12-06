@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider, useAuth } from './auth/AuthProvider'
 import { AuthPage } from './pages/AuthPage'
 import { Loading } from './components/Loading'
+import { IntroCurtain } from './components/IntroCurtain'
 import { GalaShell } from './components/GalaShell'
 import { Button } from './components/Button'
 import { api } from './lib/api'
@@ -53,6 +54,7 @@ function PublicOnly({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <AuthProvider>
+      <IntroCurtain />
       <BrowserRouter>
         <Routes>
           <Route path="/entrar" element={<PublicOnly><AuthPage /></PublicOnly>} />

@@ -12,7 +12,7 @@ const TABS = [
 export function AdminLayout() {
   return (
     <GalaShell>
-      <TopBar label="Panel de la Academia" />
+      <TopBar label="Panel del equipo" />
       <nav aria-label="Secciones del panel" className="mt-2">
         <div className="grid grid-cols-4 gap-1 rounded-full bg-black/25 p-1">
           {TABS.map((t) => (

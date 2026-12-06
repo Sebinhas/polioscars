@@ -14,7 +14,7 @@ vi.mock('../../lib/api', () => ({
 }))
 
 const data = {
-  categories: [{ id: 'm1', name: 'El que más alega', team: 'masculino', sort_order: 1 }],
+  categories: [{ id: 'm1', name: 'El que más alega', team: 'masculino', sort_order: 1, description: 'Para el que reclama cada pitazo.' }],
   nominations: [
     { category_id: 'm1', athlete_id: 'a1' },
     { category_id: 'm1', athlete_id: 'a2' },
@@ -103,7 +103,12 @@ test('a removed nominee (23503) reloads the ballot and explains it changed', asy
     nominations: [{ category_id: 'm1', athlete_id: 'a2' }],
   } as never)
   await userEvent.click(screen.getByRole('button', { name: 'Confirmar mi voto' }))
-  expect(await screen.findByRole('alert')).toHaveTextContent('La Academia cambió los nominados')
+  expect(await screen.findByRole('alert')).toHaveTextContent('El equipo cambió los nominados')
   expect(api.getBallotData).toHaveBeenCalledTimes(2)
   expect(screen.queryByRole('radio', { name: 'Sebas' })).not.toBeInTheDocument()
+})
+
+test('shows the category description to clear up doubts', async () => {
+  renderAt()
+  expect(await screen.findByText('Para el que reclama cada pitazo.')).toBeInTheDocument()
 })

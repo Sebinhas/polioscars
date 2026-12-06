@@ -46,7 +46,7 @@ export function Nominations() {
         <div className="m-auto max-w-xs text-center">
           <Statuette size={52} className="mx-auto" />
           <h1 className="mt-5 font-display text-3xl font-black">Aún no hay nominaciones</h1>
-          <p className="mt-2 text-sm text-white/70">La Academia está escribiendo los sobres. Vuelve pronto 🎬</p>
+          <p className="mt-2 text-sm text-white/70">El equipo está escribiendo los sobres. Vuelve pronto 🎬</p>
         </div>
       </GalaShell>
     )
@@ -58,7 +58,7 @@ export function Nominations() {
       <h1 className="rise-in mt-2 font-display text-[34px] font-black leading-none">
         Tus <i className="text-dorado">nominaciones</i>
       </h1>
-      <p className="mt-2 text-sm text-white/70">Un voto por categoría. Piénsalo bien: aquí no hay VAR.</p>
+      <p className="mt-2 text-sm text-white/70">Un voto por categoría. Tranquilo: aquí no pita Félix, aquí decides tú.</p>
 
       <div role="tablist" aria-label="Equipo" className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-black/25 p-1">
         {TEAMS.map((t) => {

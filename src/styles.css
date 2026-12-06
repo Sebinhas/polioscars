@@ -84,3 +84,210 @@
   background: linear-gradient(to top, #03200f 70%, rgb(3 32 15 / 0));
 }
 .bottom-bar > div { max-width: 448px; margin: 0 auto; }
+
+/* ================= Fondo vivo ================= */
+.gala-bg-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.beam {
+  position: absolute;
+  top: -12vh;
+  width: 70vw;
+  max-width: 420px;
+  height: 125vh;
+  background: linear-gradient(to bottom, rgb(247 220 138 / 0.16), rgb(247 220 138 / 0.04) 55%, transparent 85%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(10px);
+  transform-origin: 50% 0;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+.beam--left { left: -14vw; animation: sweep-left 11s ease-in-out infinite alternate; }
+.beam--right { right: -14vw; animation: sweep-right 13s ease-in-out infinite alternate; }
+
+@keyframes sweep-left { from { transform: rotate(-26deg); } to { transform: rotate(8deg); } }
+@keyframes sweep-right { from { transform: rotate(26deg); } to { transform: rotate(-10deg); } }
+
+.court-lines {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: min(140vw, 760px);
+  transform: translateX(-50%);
+  opacity: 0.09;
+}
+
+.dust {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 999px;
+  background: #f7dc8a;
+  box-shadow: 0 0 6px 1px rgb(247 220 138 / 0.7);
+  opacity: 0;
+  animation: dust-rise linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes dust-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.85; }
+  80% { opacity: 0.5; }
+  100% { transform: translate3d(var(--drift, 0), -110vh, 0); opacity: 0; }
+}
+
+/* ================= Telón de entrada ================= */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 30%, #0b4a29 0%, #03200f 70%);
+  transition: opacity 0.5s ease;
+}
+.intro--leaving { opacity: 0; }
+
+.intro__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.intro__spot {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 520px;
+  height: 140%;
+  transform: translateX(-50%);
+  background: radial-gradient(40% 30% at 50% 62%, rgb(247 220 138 / 0.35), transparent 70%),
+    linear-gradient(to bottom, rgb(247 220 138 / 0.18), transparent 75%);
+  clip-path: polygon(44% 0, 56% 0, 88% 100%, 12% 100%);
+  opacity: 0;
+  animation: spot-on 0.9s 0.25s steps(1, end) forwards, spot-flicker 0.6s 0.25s linear;
+}
+@keyframes spot-on { to { opacity: 1; } }
+@keyframes spot-flicker {
+  0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: 0.2; } 40% { opacity: 1; } 55% { opacity: 0.5; } 70%, 100% { opacity: 1; }
+}
+
+.intro__star { position: relative; text-align: center; }
+.intro__statuette {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  animation:
+    statuette-rise 0.9s 1.35s cubic-bezier(.2,.8,.2,1) forwards,
+    statuette-shine 0.9s 2.1s ease-in-out;
+  filter: drop-shadow(0 10px 30px rgb(232 196 106 / 0.5));
+}
+@keyframes statuette-rise { to { opacity: 1; transform: none; } }
+@keyframes statuette-shine {
+  0%, 100% { filter: drop-shadow(0 10px 30px rgb(232 196 106 / 0.5)) brightness(1); }
+  45% { filter: drop-shadow(0 0 36px rgb(255 236 170 / 0.95)) brightness(1.45); }
+}
+
+
+.intro__title {
+  margin-top: 22px;
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 0.92;
+  color: #fff;
+}
+.intro__line {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  letter-spacing: 0.08em;
+  animation: line-in 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: 1.75s;
+}
+.intro__line--gold { color: #e8c46a; font-style: italic; animation-delay: 1.95s; }
+@keyframes line-in { to { opacity: 1; transform: none; letter-spacing: 0; } }
+
+.intro__season {
+  margin-top: 12px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.7);
+  opacity: 0;
+  animation: line-in 0.6s 2.35s ease forwards;
+}
+
+.intro__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.0) 70%, rgb(0 0 0 / 0.35)),
+    repeating-linear-gradient(90deg, #0c5a31 0px, #0f7a43 14px, #08482a 30px, #0c5a31 44px);
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 0.55);
+  animation-duration: 1.3s;
+  animation-delay: 0.85s;
+  animation-timing-function: cubic-bezier(.7,0,.25,1);
+  animation-fill-mode: forwards;
+}
+.intro__curtain::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #e8c46a 0 3px, #b8862b 3px 6px);
+  opacity: 0.9;
+}
+.intro__curtain--left { left: 0; transform-origin: 0 50%; animation-name: curtain-left; }
+.intro__curtain--right { right: 0; transform-origin: 100% 50%; animation-name: curtain-right; }
+@keyframes curtain-left { to { transform: translateX(-88%) scaleX(0.55); } }
+@keyframes curtain-right { to { transform: translateX(88%) scaleX(0.55); } }
+
+.intro__valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9vh;
+  min-height: 56px;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.25), transparent 40%, rgb(0 0 0 / 0.3)),
+    repeating-linear-gradient(90deg, #0c5a31 0px, #0f7a43 10px, #08482a 22px, #0c5a31 32px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.5);
+  z-index: 2;
+}
+.intro__valance::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 12px;
+  background:
+    linear-gradient(#e8c46a, #e8c46a) top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #e8c46a 0 2px, transparent 2px 5px) bottom / 100% 9px no-repeat;
+}
+
+.intro__skip {
+  position: absolute;
+  right: 16px;
+  bottom: max(env(safe-area-inset-bottom), 16px);
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam, .dust { animation: none; }
+  .dust { display: none; }
+}

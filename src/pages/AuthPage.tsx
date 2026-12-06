@@ -79,7 +79,7 @@ export function AuthPage() {
         <Statuette size={44} className="mx-auto mt-4 drop-shadow-[0_6px_18px_rgba(232,196,106,.35)]" />
         <p className="mx-auto mt-3 max-w-[30ch] text-sm text-white/75">
           {mode === 'register'
-            ? 'La Academia te espera. Regístrate y vota por los que de verdad se lo merecen (o no).'
+            ? 'El equipo de balonmano del Poli te espera. Regístrate y vota por los que de verdad se lo merecen (o no).'
             : 'Qué bueno verte de nuevo en la alfombra verde.'}
         </p>
       </header>

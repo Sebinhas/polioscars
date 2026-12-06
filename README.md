@@ -29,7 +29,7 @@ El admin es una cuenta aparte, solo para administrar, y **no vota**.
    ```sql
    update public.profiles set role = 'admin' where email = 'CORREO_DEL_ADMIN';
    ```
-3. Cierra sesión y vuelve a entrar con esa cuenta: te lleva directo al **Panel de la Academia**.
+3. Cierra sesión y vuelve a entrar con esa cuenta: te lleva directo al **Panel del equipo**.
 
 Tu cuenta de jugador la creas aparte, registrándote como cualquier votante.
 

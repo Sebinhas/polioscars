@@ -14,6 +14,6 @@ export const CLOSED_MESSAGE = 'Las votaciones cerraron, nos vemos en la gala �
 export function voteErrorMessage(err: { code?: string }): { kind: VoteErrorKind; message: string } {
   if (err.code === '23505') return { kind: 'already', message: 'Ya habías votado en esta categoría' }
   if (err.code === '42501') return { kind: 'closed', message: CLOSED_MESSAGE }
-  if (err.code === '23503') return { kind: 'changed', message: 'La Academia cambió los nominados de esta categoría. Elige de nuevo.' }
+  if (err.code === '23503') return { kind: 'changed', message: 'El equipo cambió los nominados de esta categoría. Elige de nuevo.' }
   return { kind: 'unknown', message: 'No pudimos registrar tu voto. Intenta otra vez.' }
 }

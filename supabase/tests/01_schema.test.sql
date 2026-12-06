@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(11);
+select plan(12);
 
 select has_table('public', 'profiles', 'profiles exists');
 select has_table('public', 'categories', 'categories exists');
@@ -8,6 +8,7 @@ select has_table('public', 'athletes', 'athletes exists');
 select has_table('public', 'nominations', 'nominations exists');
 select has_table('public', 'votes', 'votes exists');
 select has_table('public', 'settings', 'settings exists');
+select col_default_is('public', 'categories', 'description', ''::text, 'categories.description defaults to empty');
 
 -- fixtures
 insert into auth.users (id, email, raw_user_meta_data)

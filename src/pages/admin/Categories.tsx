@@ -7,7 +7,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { ErrorNote } from '../../components/ErrorNote'
 
 type Filter = 'todas' | Team
-type Draft = { id?: string; name: string; team: Team; sort_order: number }
+type Draft = { id?: string; name: string; team: Team; sort_order: number; description: string }
 
 export function Categories() {
   const [categories, setCategories] = useState<Category[]>([])
@@ -52,7 +52,7 @@ export function Categories() {
     const team: Team = filter === 'todas' ? 'masculino' : filter
     const max = Math.max(0, ...categories.filter((c) => c.team === team).map((c) => c.sort_order))
     setDraftError(null)
-    setDraft({ name: '', team, sort_order: max + 1 })
+    setDraft({ name: '', team, sort_order: max + 1, description: '' })
   }
 
   async function saveDraft() {
@@ -142,10 +142,9 @@ export function Categories() {
             <li key={c.id} className="gala-card p-3">
               <div className="flex items-start justify-between gap-2">
                 <p className="min-w-0 font-semibold leading-snug break-words">{c.name}</p>
-                <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[11px]">
-                  {TEAM_LABEL[c.team]} · #{c.sort_order}
-                </span>
+                <span className="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[11px]">{TEAM_LABEL[c.team]}</span>
               </div>
+              {c.description && <p className="mt-1 text-xs leading-relaxed text-white/65 break-words">{c.description}</p>}
               {count === 0 && <p className="mt-1 text-xs text-dorado">Sin nominados: los votantes no la verán.</p>}
               <div className="mt-3 grid grid-cols-3 gap-2">
                 <button type="button" onClick={() => openNominees(c)} className="min-h-10 rounded-full bg-dorado text-xs font-bold text-verde-900">
@@ -155,7 +154,7 @@ export function Categories() {
                   type="button"
                   onClick={() => {
                     setDraftError(null)
-                    setDraft({ id: c.id, name: c.name, team: c.team, sort_order: c.sort_order })
+                    setDraft({ id: c.id, name: c.name, team: c.team, sort_order: c.sort_order, description: c.description ?? '' })
                   }}
                   className="min-h-10 rounded-full border border-white/30 text-xs font-bold"
                 >
@@ -206,15 +205,19 @@ export function Categories() {
               </div>
             </div>
             <div>
-              <label htmlFor="cat-order" className="mb-1.5 block text-xs font-semibold text-white/80">Orden (en qué lugar sale)</label>
-              <input
-                id="cat-order"
-                type="number"
-                inputMode="numeric"
-                className="gala-input"
-                value={draft.sort_order}
-                onChange={(e) => setDraft({ ...draft, sort_order: Number(e.target.value) || 0 })}
+              <label htmlFor="cat-desc" className="mb-1.5 block text-xs font-semibold text-white/80">
+                Descripción <span className="font-normal text-white/50">(opcional, sale al votar)</span>
+              </label>
+              <textarea
+                id="cat-desc"
+                rows={3}
+                maxLength={300}
+                className="gala-input resize-none py-3 leading-relaxed"
+                placeholder="Ej: Para el que reclama cada pitazo, aunque el árbitro tenga razón."
+                value={draft.description}
+                onChange={(e) => setDraft({ ...draft, description: e.target.value })}
               />
+              <p className="mt-1 text-right text-[11px] text-white/45">{draft.description.length}/300</p>
             </div>
             <ErrorNote>{draftError}</ErrorNote>
             <Button type="submit" variant="gold" disabled={busy}>Guardar categoría</Button>

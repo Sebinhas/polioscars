@@ -7,6 +7,11 @@ const SERVICE_KEY = process.env.E2E_SERVICE_ROLE_KEY ?? ''
 const LONG_CAT = 'c1000000-0000-0000-0000-000000000001'
 const SHOTS = process.env.E2E_SHOTS_DIR
 
+test.beforeEach(async ({ page }) => {
+  // la entrada de gala tapa la página unos segundos; en estas pruebas ya se vio
+  await page.addInitScript(() => localStorage.setItem('poli-oscars-intro-v1', '1'))
+})
+
 async function noHorizontalScroll(page: Page) {
   const w = await page.evaluate(() => document.documentElement.scrollWidth)
   expect(w).toBeLessThanOrEqual(360)
@@ -100,4 +105,17 @@ test('all admin tabs are fully visible at 360px', async ({ page }) => {
   await expect(votos).toBeVisible()
   const box = (await votos.boundingBox())!
   expect(box.x + box.width).toBeLessThanOrEqual(360)
+})
+
+test('the curtain intro opens on first visit and leaves the page usable', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 740 } })
+  const page = await ctx.newPage()
+  await page.goto('/entrar')
+  await expect(page.getByRole('dialog', { name: 'Bienvenida a Los Poli Oscars' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Bienvenida a Los Poli Oscars' })).toBeHidden({ timeout: 6000 })
+  await expect(page.getByRole('button', { name: 'Entrar a la gala' })).toBeVisible()
+  await noHorizontalScroll(page)
+  await page.reload()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await ctx.close()
 })

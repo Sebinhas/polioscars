@@ -11,7 +11,7 @@ export function VotingClosed() {
         <Statuette size={56} className="pop-in mx-auto" />
         <p className="kicker mt-6">Los sobres están sellados</p>
         <h1 className="mt-2 font-display text-3xl font-black leading-tight">{CLOSED_MESSAGE}</h1>
-        <p className="mt-3 text-sm text-white/70">La Academia del Poli ya está contando. Ni el VAR puede cambiar nada.</p>
+        <p className="mt-3 text-sm text-white/70">El equipo de balonmano del Poli ya está contando. Y tranquilos: los votos los cuenta el equipo, no Félix.</p>
       </div>
     </GalaShell>
   )

@@ -76,6 +76,11 @@ export function VoteCategory() {
       <section className="gala-card rise-in mt-5 p-4 pb-5" style={{ marginBottom: voted ? 24 : 120 }}>
         <p className="kicker">Y la nominación es para…</p>
         <h1 className="mt-2 font-display text-[28px] font-bold italic leading-tight">{category.name}</h1>
+        {category.description && (
+          <p className="mt-2 border-l-2 border-dorado/60 pl-3 text-sm leading-relaxed text-white/80 break-words">
+            {category.description}
+          </p>
+        )}
 
         {voted ? (
           <div className="mt-5 rounded-xl bg-dorado px-4 py-4 text-verde-900">

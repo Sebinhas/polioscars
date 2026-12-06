@@ -2,7 +2,7 @@ export type Team = 'femenino' | 'masculino'
 export type Role = 'voter' | 'admin'
 
 export interface Profile { id: string; name: string; email: string; role: Role }
-export interface Category { id: string; name: string; team: Team; sort_order: number }
+export interface Category { id: string; name: string; team: Team; sort_order: number; description: string }
 export interface Athlete { id: string; name: string }
 export interface Nomination { category_id: string; athlete_id: string }
 export interface MyVote { category_id: string; athlete_id: string }

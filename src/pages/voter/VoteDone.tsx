@@ -31,7 +31,7 @@ export function VoteDone() {
             Tu voto por <b className="text-dorado">{votedName}</b> en “{category.name}” ya está en el sobre.
           </p>
         )}
-        <p className="mt-2 text-xs text-white/60">La Academia del Poli agradece tu participación. Los resultados se revelan en la gala.</p>
+        <p className="mt-2 text-xs text-white/60">El equipo de balonmano del Poli agradece tu participación. Los resultados se revelan en la gala.</p>
       </div>
       <div className="relative mt-8 flex flex-col gap-2">
         <Button onClick={() => navigate(next ? `/votar/${next.id}` : '/listo', { replace: true })}>
