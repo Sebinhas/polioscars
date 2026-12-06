@@ -58,3 +58,28 @@ test('register without a session (email confirmation on) tells the user what to 
   await u.click(screen.getByRole('button', { name: 'Entrar a la gala' }))
   expect(await screen.findByRole('status')).toHaveTextContent('Revisa tu correo para confirmar tu cuenta')
 })
+
+test('the eye button shows and hides the password (and its confirmation)', async () => {
+  const u = userEvent.setup()
+  renderPage()
+  const password = screen.getByLabelText('Contraseña')
+  const confirm = screen.getByLabelText('Confirmar contraseña')
+  expect(password).toHaveAttribute('type', 'password')
+  expect(confirm).toHaveAttribute('type', 'password')
+
+  await u.click(screen.getByRole('button', { name: 'Mostrar contraseña' }))
+  expect(password).toHaveAttribute('type', 'text')
+  expect(confirm).toHaveAttribute('type', 'text')
+
+  await u.click(screen.getByRole('button', { name: 'Ocultar contraseña' }))
+  expect(password).toHaveAttribute('type', 'password')
+  expect(confirm).toHaveAttribute('type', 'password')
+})
+
+test('login mode also has the eye button', async () => {
+  const u = userEvent.setup()
+  renderPage()
+  await u.click(screen.getByRole('button', { name: 'Inicia sesión' }))
+  await u.click(screen.getByRole('button', { name: 'Mostrar contraseña' }))
+  expect(screen.getByLabelText('Contraseña')).toHaveAttribute('type', 'text')
+})
