@@ -7,6 +7,7 @@ export function buildBallot(
   nominations: Nomination[],
   athletes: Athlete[],
   myVotes: MyVote[],
+  rank?: (categoryId: string, athleteId: string) => number,
 ): BallotCategory[] {
   const athleteById = new Map(athletes.map((a) => [a.id, a]))
   const voteByCategory = new Map(myVotes.map((v) => [v.category_id, v.athlete_id]))
@@ -17,7 +18,7 @@ export function buildBallot(
         .filter((n) => n.category_id === c.id)
         .map((n) => athleteById.get(n.athlete_id))
         .filter((a): a is Athlete => Boolean(a))
-        .sort(byName)
+        .sort(rank ? (a, b) => rank(c.id, a.id) - rank(c.id, b.id) || byName(a, b) : byName)
       const voted = voteByCategory.get(c.id) ?? null
       const votedAthleteId = voted && nominees.some((n) => n.id === voted) ? voted : null
       return { ...c, nominees, votedAthleteId }

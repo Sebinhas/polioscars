@@ -32,6 +32,12 @@ test('buildBallot sorts by sort_order and nominees by name', () => {
   expect(b.find((c) => c.id === 'm1')!.nominees.map((n) => n.name)).toEqual(['Andrés', 'Sebas'])
 })
 
+test('buildBallot orders nominees by the given rank when provided', () => {
+  const rank = (_c: string, athleteId: string) => ({ a1: 0.1, a2: 0.9, a3: 0.5 })[athleteId]!
+  const b = buildBallot(categories, nominations, athletes, [], rank)
+  expect(b.find((c) => c.id === 'm1')!.nominees.map((n) => n.name)).toEqual(['Sebas', 'Andrés'])
+})
+
 test('buildBallot sets votedAthleteId from my votes', () => {
   const b = buildBallot(categories, nominations, athletes, [{ category_id: 'm1', athlete_id: 'a2' }])
   expect(b.find((c) => c.id === 'm1')!.votedAthleteId).toBe('a2')

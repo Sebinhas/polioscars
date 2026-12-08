@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api } from '../../lib/api'
 import { buildBallot } from '../../lib/ballot'
 import type { Athlete, BallotCategory, Category, MyVote, Nomination } from '../../lib/types'
@@ -48,9 +48,21 @@ export function BallotProvider({ children }: { children: ReactNode }) {
 
   const markClosed = useCallback(() => setVotingOpen(false), [])
 
+  // Orden aleatorio de nominados por categoría: nuevo en cada visita, estable mientras la página siga abierta.
+  const shuffleKeys = useRef(new Map<string, number>())
+  const rank = useCallback((categoryId: string, athleteId: string) => {
+    const key = `${categoryId}:${athleteId}`
+    let r = shuffleKeys.current.get(key)
+    if (r === undefined) {
+      r = Math.random()
+      shuffleKeys.current.set(key, r)
+    }
+    return r
+  }, [])
+
   const ballot = useMemo(
-    () => (raw ? buildBallot(raw.categories, raw.nominations, raw.athletes, raw.myVotes) : []),
-    [raw],
+    () => (raw ? buildBallot(raw.categories, raw.nominations, raw.athletes, raw.myVotes, rank) : []),
+    [raw, rank],
   )
 
   return (
